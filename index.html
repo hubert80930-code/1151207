@@ -1,1 +1,371 @@
-大家好，我是小豪
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NBA 籃球規則指南、賽季賽制介紹與常見違例判罰速查網站">
+    <title>NBA 籃球規則與賽事百科 | GitHub Pages</title>
+    <style>
+        /* 全域變數與配色 (NBA 官方紅藍深色主題) */
+        :root {
+            --nba-blue: #1D428A;
+            --nba-red: #C8102E;
+            --nba-gold: #FDB927;
+            --bg-dark: #0F1115;
+            --bg-card: #181B22;
+            --bg-hover: #222630;
+            --text-primary: #F3F4F6;
+            --text-secondary: #9CA3AF;
+            --border-color: #2D323E;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* 導覽列 */
+        header {
+            background: rgba(15, 17, 21, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            background: linear-gradient(90deg, #4DA6FF, var(--nba-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* 主視覺區 */
+        .hero {
+            background: radial-gradient(circle at top right, rgba(29, 66, 138, 0.3), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(200, 16, 46, 0.25), transparent 50%);
+            text-align: center;
+            padding: 5rem 1.5rem 4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--nba-red);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-secondary:hover { background-color: var(--bg-hover); }
+
+        /* 共用區塊容器 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 26px;
+            background-color: var(--nba-red);
+            border-radius: 3px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            margin-top: 0.4rem;
+        }
+
+        /* 規則卡片網格 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #4DA6FF;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            background-color: rgba(29, 66, 138, 0.4);
+            color: #60A5FA;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* 互動分頁標籤 (東西區/賽制切換) */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--nba-blue);
+            color: white;
+            border-color: var(--nba-blue);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 賽程表格 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--nba-gold);
+            font-size: 0.9rem;
+        }
+
+        /* 違例互動查詢器 */
+        .violation-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .v-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .v-btn {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .v-btn:hover, .v-btn.selected {
+            background: var(--nba-red);
+            border-color: var(--nba-red);
+            color: white;
+        }
+
+        .v-result {
+            background: var(--bg-dark);
+            border-left: 4px solid var(--nba-gold);
+            padding: 1.2rem;
+            border-radius: 4px;
+            min-height: 90px;
+        }
+
+        /* 頁尾 */
+        footer {
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: #60A5FA;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <div class="brand">🏀 <span>NBA 規則與賽事百科</span></div>
+        <nav>
+            <a href="#rules">核心規則</a>
+            <a href="#season">賽季結構</a>
+            <a href="#violations">違例速查</a>
+        </nav>
+    </header>
+
+    <!-- 主視覺區 -->
+    <section class="hero">
+        <h1>看懂 NBA 籃球規則與賽事制度</h1>
+        <p>整理美國職籃核心比賽時間、進攻限制、年度賽程結構以及常見裁判手勢與違例判罰，適合新手與球迷快速查閱。</p>
+        <div class="hero-btns">
+            <a href="#rules" class="btn-primary">瀏覽核心規則</a>
+            <a href="#violations" class="btn-secondary">違例判罰速查</a>
+        </div>
+    </section>
+
+    <!-- 區塊 1：核心比賽規則 -->
+    <section id="rules" class="container">
+        <div class="section-header">
+            <h2>NBA 核心比賽規則</h2>
+            <p>NBA 規則與國際籃總（FIBA）在時間與場地限制上有顯著差異</p>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card">
+                <span class="tag">比賽時間</span>
+                <h3>4 節 × 12 分鐘</h3>
+                <p>正規賽總長 48 分鐘。若第四節結束雙方平手，將進行 5 分鐘延長賽（Overtime），直到分出勝負為止。</p>
+            </div>
+            <div class="card">
+                <span class="tag">進攻時限</span>
+                <h3>24 秒 / 14 秒進攻</h3>
+                <p>取得球權後須在 24 秒內出手並觸框；若進攻方搶下進攻籃板，進攻時間則重置為 14 秒。</p>
+            </div>
